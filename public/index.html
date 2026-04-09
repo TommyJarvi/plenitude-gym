@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Plenitude Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-box">
+        <h2 class="logo-area">🏋️‍♂️ Plenitude Gym</h2>
+        <input type="text" id="user" placeholder="Usuário">
+        <input type="password" id="pass" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+        <p id="error-msg" style="color: red; display: none;">Credenciais incorretas!</p>
+    </div>
+
+    <script>
+        // Redireciona se já estiver logado
+        if(localStorage.getItem('plenitudeToken')) window.location.href = 'dashboard.html';
+
+        async function login() {
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+            
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario: user, senha: pass })
+            });
+            const data = await res.json();
+            
+            if(data.success) {
+                localStorage.setItem('plenitudeToken', data.token);
+                window.location.href = 'dashboard.html';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

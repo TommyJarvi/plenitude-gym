@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Plenitude Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-area">🏋️‍♂️ Plenitude Gym Manager</div>
+            <button onclick="logout()" class="btn-danger">Sair</button>
+        </header>
+
+        <section class="dashboard-stats">
+            <div class="stat-card">Total de Alunos <h3 id="tot-alunos">0</h3></div>
+            <div class="stat-card" style="border-color: var(--status-green);">Ativos <h3 id="tot-ativos">0</h3></div>
+            <div class="stat-card" style="border-color: var(--status-red);">Vencidos <h3 id="tot-vencidos">0</h3></div>
+        </section>
+
+        <section style="margin-bottom: 20px; background: var(--bg-card); padding: 20px; border-radius: 8px;">
+            <h3>Novo Aluno</h3><br>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="nome" placeholder="Nome Completo">
+                <input type="text" id="telefone" placeholder="WhatsApp (Ex: 5511999999999)">
+                
+                <div>
+                    <button type="button" onclick="iniciarCamera()">📸 Abrir Câmera</button>
+                    <button type="button" onclick="tirarFoto()" id="btn-capturar" style="display: none;">Capturar Foto</button>
+                    <video id="video-preview" autoplay></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <input type="hidden" id="foto-base64">
+                </div>
+
+                <button onclick="cadastrarAluno()" class="btn-renovar">Cadastrar</button>
+            </div>
+        </section>
+
+        <section>
+            <input type="text" id="busca" placeholder="🔍 Buscar aluno por nome..." onkeyup="buscarAluno()" style="width: 100%; margin-bottom: 20px;">
+            <div id="lista-alunos">
+                </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
